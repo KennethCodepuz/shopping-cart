@@ -1,10 +1,14 @@
-
+import { Link } from "react-router";
+import { useState } from "react";
 
 function Home() {
+  
 
   return (
     <>
-      <div>Home component!</div>;
+      <section data-testid='home-page'>
+
+      </section>
     </>
   )
 }

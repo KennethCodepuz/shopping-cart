@@ -3,7 +3,7 @@ function Cart() {
 
   return (
     <>
-      <div>Cart!</div>
+      <section data-testid='cart-page'>Cart!</section>
     </>
   )
 }

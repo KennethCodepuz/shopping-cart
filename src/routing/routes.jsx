@@ -1,6 +1,7 @@
 import App from "../App";
 import Shop from "../components/Shop";
 import Cart from "../components/Cart";
+import Home from "../components/Home";
 
 const routes = [
   {
@@ -8,11 +9,15 @@ const routes = [
     element: <App />
   },
   {
-    path: 'shop',
+    path: '/home',
+    element: <Home />
+  },
+  {
+    path: '/shop',
     element: <Shop />
   },
   {
-    path: 'cart',
+    path: '/cart',
     element: <Cart />
   }
 ]
