@@ -45,9 +45,9 @@ describe('Routes matching url tests', () => {
     expect(screen.getByTestId('shop-page')).toBeInTheDocument();
   })
 
-  test('home link goes to /home', async () => {
+  test('home link goes to root component', async () => {
     render(
-      <MemoryRouter initialEntries={['/home']}>
+      <MemoryRouter initialEntries={['/']}>
         <AppRoutes />
       </MemoryRouter>
     )

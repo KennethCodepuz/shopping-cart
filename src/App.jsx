@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import Home from './components/Home'
 import Header from './components/Header';
 import { useRoutes } from 'react-router';
-import AppRoutes from './routing/AppRoutes';
+import { Outlet } from 'react-router';
 
 function App() {
   const [cartCount, setCartCount] = useState(0);
@@ -11,6 +11,7 @@ function App() {
   return (
     <>
      <Header cartCount={cartCount}/>
+     <Outlet context={{cartCount, setCartCount}}/>
     </>
   )
 }
