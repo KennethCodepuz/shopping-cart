@@ -12,7 +12,7 @@ describe('fetching data', () => {
   test('successfully fetch data', async () => {
     global.fetch = vi.fn(() => 
       Promise.resolve({
-        json: () => Promise.resolve({ data: 'success!'})
+        json: () => Promise.resolve({ title: 'success!'})
       })
     )
 

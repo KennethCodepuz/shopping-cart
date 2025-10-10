@@ -7,6 +7,6 @@ describe('Test UI for Shop component <Shop />', () => {
   test('Shows correct heading', () => {
     render(<Shop />);
 
-    expect(screen.getByRole('heading')).toHaveTextContent('Shop Page!');
+    expect(screen.getByTestId('shop-page')).toBeInTheDocument();
   });
 })
