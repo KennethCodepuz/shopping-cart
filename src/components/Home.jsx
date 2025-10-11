@@ -6,7 +6,13 @@ function Home() {
   return (
     <>
       <section data-testid='home-page'>
-        Home!
+        <h1>Welcome to Tiendaan!</h1>
+        <p>Your go-to destination for quality goods that make you feel good, look good, and live well.</p>
+        <Link to='/shop'> 
+          <button>
+            Shop Now
+          </button> 
+        </Link>
       </section>
     </>
   )
