@@ -1,0 +1,22 @@
+
+:root {
+  --primary-color: #F9F7F7;
+  --secondary-color: #DBE2EF;
+  --third-color: #3F72AF;
+  --fourth-color:  #112D4E;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+  font-family: sans-serif;
+}
+
+body {
+  background-color: var(--primary-color);
+}
+
+button {
+  cursor: pointer;
+}
