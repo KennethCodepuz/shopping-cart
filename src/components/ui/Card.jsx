@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import star from '../../../public/star.png'
 import { useOutletContext } from 'react-router';
+import styles from '../../styles/Card.module.css'
 
 function Card({ item, setCartCount, cart, setCart }) {
   
@@ -26,18 +27,20 @@ function Card({ item, setCartCount, cart, setCart }) {
 
   return (
     <>
-      <div data-testid='product-card' data-category={item.category}>
-        <img src={item.image} alt={`${item.image} image`} />
-        <h3>{item.title}</h3>
-        <p>${item.price}</p>
-        <div><img src={star} alt="" />{item.rating.rate}({item.rating.count})</div>
-        <div>
-          <div>
-            <button onClick={() => setQuantity(prev => prev - 1 <= 1 ? 1 : prev - 1)}>-</button>
-            <input onChange={handleChange} type="text" data-testid='quantity' value={quantity}/>
-            <button onClick={() => setQuantity(prev => prev + 1)}>+</button>
+      <div data-testid='product-card' data-category={item.category} className={styles.productContainer}>
+        <div className={styles.imageContainer}>
+          <img className={styles.img} src={item.image} alt={`${item.image} image`} />
+        </div>
+        <h4 className={styles.heading4}>{item.title}</h4>
+        <p className={styles.price}>${item.price}</p>
+        <div className={styles.review}><img className={styles.stars} src={star} alt="stars photo" />{item.rating.rate}({item.rating.count})</div>
+        <div className={styles.buttonsContainer}>
+          <div className={styles.quantityContainer}>
+            <button className={styles.button + ' minusButton'} onClick={() => setQuantity(prev => prev - 1 <= 1 ? 1 : prev - 1)}>-</button>
+            <input className={styles.input} onChange={handleChange} type="text" data-testid='quantity' value={quantity}/>
+            <button className={styles.button + ' plusButton'} onClick={() => setQuantity(prev => prev + 1)}>+</button>
           </div>
-          <button onClick={handleAddToCartClick}>Add to Cart</button>
+          <button className={styles.addToCart} onClick={handleAddToCartClick}>Add to Cart</button>
         </div>
       </div>
     </>

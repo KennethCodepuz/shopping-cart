@@ -2,6 +2,7 @@ import { useOutletContext } from "react-router";
 import { Link } from "react-router";
 import CartCard from "./ui/CartCard";
 import { useEffect } from "react";
+import styles from '../styles/Cart.module.css'
 
 function Cart() {
   const { cart, cartCount, setCartCount, setCart } = useOutletContext();
@@ -16,12 +17,12 @@ function Cart() {
 
   return (
     <>
-      <section data-testid='cart-page'>
+      <section data-testid='cart-page' className={styles.cartContainer}>
         { cart.length <= 0 ? 
         <>
-          <h1>Your Cart is Empty</h1>
-          <p>Add some products to get started</p>
-          <button><Link to='/shop'>Shop Now!</Link></button>
+          <h1 className={styles.heading}>Your Cart is Empty</h1>
+          <p className={styles.para}>Add some products to get started.</p>
+          <button className={styles.button}><Link className={styles.link} to='/shop'>Shop Now!</Link></button>
         </>
         :
         cart.map(item => <CartCard key={item.id} product={item} setCart={setCart} cart={cart} />)
